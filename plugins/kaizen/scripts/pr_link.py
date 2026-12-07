@@ -8,7 +8,7 @@ For a person who opens the pull request on their repository (the base) from a br
 head). The agent posts the link; the person clicks it, reads the form and creates the pull request. Opening
 the link creates nothing. The script does not post, open or create anything itself.
 
-Prints four lines: the link, then `Repository:`, `Base:` and `Head:` (`OWNER:BRANCH`) as plain text, so that
+Prints four lines: the link, then `Repository:` (`OWNER/REPO`), `Base:` (`OWNER/REPO:BRANCH`) and `Head:` (`OWNER:BRANCH`) as plain text, so that
 the person can check both sides apart from the link. The link has the form
 `https://github.com/OWNER/REPO/compare/BASE...HEAD_OWNER:HEAD_BRANCH?quick_pull=1&title=...&body=...` and no
 other parameter (GitHub's page also lists labels, assignees, milestone, projects and template; none is used).
@@ -260,7 +260,7 @@ def main(argv=None) -> int:
     except Refused as e:
         print(f"pr_link.py: no link: {e}", file=sys.stderr)
         return 1
-    print("\n".join([link, f"Repository: {a.base}", f"Base: {a.base_branch}", f"Head: {head}", *noted]))
+    print("\n".join([link, f"Repository: {a.base}", f"Base: {a.base}:{a.base_branch}", f"Head: {head}", *noted]))
     return 0
 
 

@@ -163,11 +163,12 @@ class HandOver(Base):
         self.parsed(run)
         lines = run.out.splitlines()
         self.assertEqual(lines[0], run.link)
-        self.assertEqual(lines[1:], ["Repository: octo-org/octo-repo", "Base: main", "Head: octo-bot:fix-links"])
+        self.assertEqual(lines[1:], ["Repository: octo-org/octo-repo", "Base: octo-org/octo-repo:main",
+                                     "Head: octo-bot:fix-links"])
 
     def test_each_value_is_on_a_line_of_its_own(self):
         run = self.run_script()
-        for want in ("octo-org/octo-repo", "main", "octo-bot:fix-links"):
+        for want in ("octo-org/octo-repo", "octo-org/octo-repo:main", "octo-bot:fix-links"):
             self.assertEqual([ln for ln in run.out.splitlines() if want in ln.split()].__len__(), 1)
 
 
@@ -178,7 +179,8 @@ class Notes(Base):
         run = self.run_script(body=body)
         self.parsed(run)  # the link is still printed and still the first line
         lines = run.out.splitlines()
-        self.assertEqual(lines[1:4], ["Repository: octo-org/octo-repo", "Base: main", "Head: octo-bot:fix-links"])
+        self.assertEqual(lines[1:4], ["Repository: octo-org/octo-repo", "Base: octo-org/octo-repo:main",
+                                        "Head: octo-bot:fix-links"])
         return lines[4:]
 
     def test_plain_text_has_no_note(self):
