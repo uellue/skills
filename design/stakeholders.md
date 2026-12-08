@@ -65,3 +65,5 @@ Knows: their project, its services and the test machine (and is empowered on it)
 Has: the project's checkout in a devvm VM, the test machine, the plugin installed at user scope.
 Never reads: a runbook longer than the steps it needs; anything here about how the field test "should" go.
 Confidence: interview (the principal, 2026-11-10, as the developer of another project; walk-through `design/walkthroughs/developer-field-test-own-tool.md`).
+
+Two further entries are in Werkstatt's repository (`uellue/werkstatt`), `design/stakeholders.md`.

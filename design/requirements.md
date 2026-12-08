@@ -217,6 +217,10 @@ Interviewed: the principal in person, from 2026-11-09; drafted first from the re
 - The session setup for the first round with the principal, step by step at the work computer (item 31), including the two checks above.
 - Then: the brief itself, its acceptance examples in `design/examples.md`, the hand-over check.
 
+## Topic: an agent account working on a fork (ledger 324)
+
+Moved to Werkstatt's repository (`uellue/werkstatt`), `design/requirements.md`, section 4.
+
 ## Release
 Decides: the principal. Builds: the principal with Claude. Pays: ER-C (tokens). Signs off: the principal, per release.
 
