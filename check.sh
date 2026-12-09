@@ -48,7 +48,7 @@ fi
 python3 tests/coverage.py
 python3 tests/avoid_words.py
 if [ -n "$leave_out" ]; then
-    echo "check.sh: the fast parts passed; test_run_tests was left out (./check.sh runs it; run it before handing the branch over)"
+    echo "check.sh: the fast parts passed; test_run_tests was left out; the whole ./check.sh runs it, before a branch is handed over"
 else
     echo "check.sh: all parts passed"
 fi

@@ -7,11 +7,13 @@
 #
 # 2. Private data (ledger 332): tools/check_private_data.py --push refuses a push whose new commits add tokens,
 #    private keys, private IPv4 addresses or a match of the local denylist .git/info/denylist (one Python
-#    regular expression per line, # for comments), in an added line, a file name, a commit message, an author
-#    or committer, or an annotated tag. The denylist is never committed: it names what must not become public
-#    (other projects' internals, security findings). Only added lines and the names of files count, so removing
-#    or generalising an already-public line is not refused. Text added only in a merge's conflict resolution is
-#    not seen. It names the place and the kind, never the value.
+#    regular expression per line, # for comments; until ledger 332 they were grep's, and grep's [[:class:]],
+#    \< and \> now stop the check), in an added line, a file name, a commit message, an author or committer,
+#    or an annotated tag. The denylist is never committed: it names what must not become public (other
+#    projects' internals, security findings). Only added lines and the names of files count, so removing or
+#    generalising an already-public line is not refused. A merge counts as adding what it brings against its
+#    first parent, so merging an already-public line into a new branch can be refused; push it with
+#    --no-verify after checking that the line is public. It names the place and the kind, never the value.
 refs=$(cat)
 zero=0000000000000000000000000000000000000000
 status=0

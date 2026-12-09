@@ -110,6 +110,15 @@ class TrackedFiles(Scratch):
         self.assertEqual(p.returncode, 2)
         self.assertIn("line 1, is not a valid regular expression", p.stderr)
 
+    def test_a_grep_form_in_the_denylist_stops_the_check(self):
+        # Ledger 332: the denylist was grep's; these lines would match nothing in Python
+        self.commit("a.md", "123SECRETY here\n")
+        for line in ("[[:digit:]]{3}SECRETY", "SECRETY\\>", "\\<SECRETY"):
+            self.deny(line)
+            p = self.check()
+            self.assertEqual(p.returncode, 2, line)
+            self.assertIn("line 1, uses a form of grep", p.stderr)
+
 
 class Push(Scratch):
 

@@ -11,7 +11,9 @@ and its added lines; an annotated tag's header and message; a pushed blob's line
 REMOTE already reaches are not checked again.
 Besides the general patterns below, each line of the local denylist .git/info/denylist is a Python regular
 expression whose matches are refused (# starts a comment). The denylist is never committed: it names what
-must not become public, such as people's names or internal host names.
+must not become public, such as people's names or internal host names. A line with grep's [[:class:]], \\< or
+\\> stops the check: Python reads them differently, so the line would match nothing (in skills only, where the
+denylist was grep's until ledger 332; otherwise a copy of Werkstatt's tools/check_private_data.py).
 
 A finding names the file (or commit), the line and the kind, never the value; a file name that is itself a
 finding is named by its number. Exit status: 0 nothing found,
@@ -65,6 +67,9 @@ def load_denylist():
     for number, line in enumerate(lines, start=1):
         if not line.strip() or line.startswith("#"):
             continue
+        if "[[:" in line or "\\<" in line or "\\>" in line:
+            raise CannotCheck(f"{path}, line {number}, uses a form of grep ([[:class:]], \\< or \\>) that Python "
+                              "reads differently; write it as a Python regular expression (\\d, \\b)")
         try:
             patterns.append((number, re.compile(line)))
         except re.error as e:
