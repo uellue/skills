@@ -6,4 +6,5 @@
 # `git commit -a`, GIT_INDEX_FILE is the absolute path of this repository's temporary index, so the tests'
 # git calls in their scratch repositories would write into this commit (ledger 279). The check needs none of them.
 for v in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$v"; done
-./check.sh -q || { echo "pre-commit: ./check.sh failed; commit refused" >&2; exit 1; }
+# --fast: a few seconds; the whole ./check.sh runs before a branch is handed over (ledger 332).
+./check.sh --fast || { echo "pre-commit: ./check.sh --fast failed; commit refused" >&2; exit 1; }

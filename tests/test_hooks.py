@@ -72,7 +72,8 @@ class TestPrePush(unittest.TestCase):
 
     def push(self, remote_sha=ZERO):
         head = self.git("rev-parse", "HEAD")
-        r = subprocess.run(["sh", str(HOOK)], cwd=self.repo, input=f"refs/heads/x {head} refs/heads/x {remote_sha}\n", capture_output=True, text=True)
+        r = subprocess.run(["sh", str(HOOK), "origin"], cwd=self.repo, input=f"refs/heads/x {head} refs/heads/x {remote_sha}\n", capture_output=True, text=True)
+        self.stderr = r.stderr
         return r.returncode
 
     def published(self):
@@ -83,6 +84,23 @@ class TestPrePush(unittest.TestCase):
     def test_added_line_refused(self):
         self.commit("hello SECRETX\n")
         self.assertEqual(self.push(), 1)
+        self.assertIn("denylist line 2", self.stderr)
+        self.assertNotIn("SECRETX", self.stderr)
+
+    def test_a_token_is_refused_without_a_denylist(self):
+        # Ledger 332: the general patterns of tools/check_private_data.py; put together at run time.
+        (self.repo / ".git" / "info" / "denylist").unlink()
+        token = "gh" + "p_" + "Z9" * 18
+        self.commit(f"key = {token}\n")
+        self.assertEqual(self.push(), 1)
+        self.assertIn("GitHub token", self.stderr)
+        self.assertNotIn(token, self.stderr)
+
+    def test_a_new_branch_is_checked_from_where_the_remotes_branches_end(self):
+        self.commit("hello SECRETX\n")
+        self.published()
+        self.commit("hello SECRETX\nharmless\n")
+        self.assertEqual(self.push(), 0)
 
     def test_commit_message_body_refused(self):
         self.commit("hello\n", "harmless subject\n\nbody names SECRETX")
