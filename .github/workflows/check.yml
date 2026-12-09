@@ -1,5 +1,7 @@
 name: check
-on: [push, pull_request]
+on:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -7,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: ./check.sh -v
+      - run: ./check.sh
   # Ledger 326, FMEA rows 32 and 33: a pull request that touches code which
   # runs on users' machines, or that decides where users get the plugin from,
   # is flagged for the principal's attention. It warns and never fails. A
