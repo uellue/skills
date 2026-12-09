@@ -67,7 +67,7 @@ def load_denylist():
     for number, line in enumerate(lines, start=1):
         if not line.strip() or line.startswith("#"):
             continue
-        if "[[:" in line or "\\<" in line or "\\>" in line:
+        if re.search(r"\[[^\]]*\[[:.=]", line) or "\\<" in line or "\\>" in line:
             raise CannotCheck(f"{path}, line {number}, uses a form of grep ([[:class:]], \\< or \\>) that Python "
                               "reads differently; write it as a Python regular expression (\\d, \\b)")
         try:
