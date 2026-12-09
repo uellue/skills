@@ -96,6 +96,12 @@ class TestPrePush(unittest.TestCase):
         self.assertIn("GitHub token", self.stderr)
         self.assertNotIn(token, self.stderr)
 
+    def test_a_push_with_nothing_new_passes(self):
+        # git runs the hook with no lines on standard input when every ref is up to date
+        self.commit("hello\n")
+        r = subprocess.run(["sh", str(HOOK), "origin"], cwd=self.repo, input="", capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+
     def test_a_new_branch_is_checked_from_where_the_remotes_branches_end(self):
         self.commit("hello SECRETX\n")
         self.published()

@@ -41,7 +41,8 @@ fi
 
 # $1 is the remote's name: a new branch is checked from where this clone's branches of that remote end.
 # Exit 1 is a finding, 2 a check that could not run; both refuse the push.
-if ! printf '%s\n' "$refs" | python3 -I "$(dirname "$0")/../tools/check_private_data.py" --push="$1"; then
+# With nothing new to push, git hands the hook no lines; an empty line would stop the check.
+if [ -n "$refs" ] && ! printf '%s\n' "$refs" | python3 -I "$(dirname "$0")/../tools/check_private_data.py" --push="$1"; then
   status=1
 fi
 exit $status
