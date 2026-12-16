@@ -183,6 +183,10 @@ When a document is handed over:
 List every item that is still marked pending, assumed, taken from the record or unknown, and every quote or figure you took from a sub-agent and did not check against the source.
 ```
 
+## Contributing
+
+Switch on the repository's git hooks once in your checkout: `git config core.hooksPath .githooks`. Each commit then runs `./check.sh --fast`, the pre-commit check (a few seconds: no private data in the tracked files, the tests of the scripts and hooks, the lint of the skill texts, references and manifests), and is refused when it fails; the `commit-msg` hook only warns, for example about a missing `Ledger:` trailer. A push is refused when what it publishes holds private data (tokens, private keys, private IPv4 addresses, lines of your local `.git/info/denylist`), and a push to `main` also when it changes `plugins/kaizen/` without a new version in its `plugin.json` (other branches get a warning). Run the whole `./check.sh` after a larger change and before you hand a branch over; it ends with `check.sh: all parts passed`. GitHub runs it on every pull request, not on a push.
+
 ## For developers of this plugin: tests cost money
 
 Testing a plugin means running agents: every eval case, self-test and hallway test is a full Claude session, and its judges are more. That is expensive, and it draws on your plan's usage. In one long stretch on 2026-11-10, 325 eval runs cost about $97 at list price and hit the session limit, which held up other work. This seems to be a general issue of plugin development, not one of this plugin: behaviour can only be tested by running it, and an agent left to iterate on its own will rerun tests generously. What helps here: agree a budget before a long stretch (the standing instructions above), run the evals through `plugins/kaizen/evals/run.py`, which refuses a run that could pass three quarters of the budget, and keep the full, repeated runs for the final acceptance test. The evals README (`plugins/kaizen/evals/README.md`) gives the measured cost per run of each suite.
