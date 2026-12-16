@@ -174,6 +174,10 @@ _Avoid_: behaviour test (unqualified)
 A review by an agent that wrote none of the change, briefed with the diff and the record, ending in a verdict.
 _Avoid_: code review (unqualified), second opinion
 
+**Double review**:
+Two independent reviews of one change with the same brief word for word, started together on different models where the session can choose, neither told of the other; their findings are compared and recorded per model in the ledger.
+_Avoid_: second review, cross-review
+
 **Hand-over**:
 The moment work passes to someone else: a merge request, a release, a tool given to colleagues; the skills plan the hallway test and the debrief around it.
 _Avoid_: delivery, drop

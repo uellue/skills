@@ -4,6 +4,7 @@ What `/kaizen:update` brings into a project, newest first: what a project adopts
 
 ## 0.6.1
 
+- **Double review** (changed in 0.6.1-dev.3, the review line): two reviews instead of one, started together. A project whose review brief names one reviewer adapts it. The ledger records the conditions known before the review (the kind of change, its size) and per review the model, which findings held, which only it found, its cost. Both stay, without exceptions, until such records show for conditions known before the review that one adds nothing that holds; then the project names that case in its review line. From five double reviews: in each, the second model found at least one point the first missed, the first found points of its own, both found the blocking ones, at close token counts.
 - **Issue references** (new in 0.6.1-dev.1, after the line on pull request descriptions): `Refs #<n>` for work serving an issue; `Closes #<n>` only after the person confirmed it can be closed.
 - **A hook after `git commit`** (new in 0.6.1-dev.2): the plugin checks the agent's new commits for the issue line above and for a `Ledger:` line git does not read as a trailer, and tells the agent; nothing to adopt, nothing is blocked.
 - **Four lines merged into one** (0.6.1-dev.1): "Keep changes tight" now also holds "names its source", "earlier notes are options" and "cases nobody has hit"; the three lines are gone, nothing dropped.
