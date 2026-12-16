@@ -24,8 +24,9 @@ REFERENCE_MAX_WORDS = 1000  # a reference a skill names loads on demand; the que
 # The standing instructions are pasted into every project and grow with what the principal asks of agents. The
 # number is a tripwire, raised when the text needs the room, not a target to trim to. Principal, 2026-12-03:
 # "Word limit: keep organic size, "as big as it needs to be", no hard trimming" "...but of course also not overly
-# verbose, irrelevant, ...".
-REFERENCE_BUDGETS = {"changelog.md": 1500, "standing-instructions.md": 1100}
+# verbose, irrelevant, ...". Raised from 1100 to 1125 for the double review's condition for dropping one review
+# (ledger 334; principal 2026-12-16: "260 yes").
+REFERENCE_BUDGETS = {"changelog.md": 1500, "standing-instructions.md": 1125}
 
 # Strings that once meant something and now contradict the skills.
 STALE = {
