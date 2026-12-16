@@ -2,8 +2,11 @@
 # Two checks of the commits a push would publish.
 #
 # 1. The plugin's version (ledger 222): installed copies stay on a version until it changes, so a change under
-#    plugins/kaizen/ without a new version in its plugin.json never reaches them. Compared with origin/main:
-#    a push to main is refused, a push of another branch warns (the bump can come in a later commit).
+#    plugins/kaizen/ without a new version in its plugin.json never reaches them. Compared with what the remote
+#    has of the branch, or for a new branch with its merge base with the default branch of upstream (the remote
+#    of that name, where a fork has one) or else of the pushed-to remote, so that the warning names only what
+#    this push publishes (uellue-bot/skills#35): a push to main is refused, a push of another branch warns (the
+#    bump can come in a later commit).
 #
 # 2. Private data (ledger 332): tools/check_private_data.py --push refuses a push whose new commits add tokens,
 #    private keys, private IPv4 addresses or a match of the local denylist .git/info/denylist (one Python
@@ -20,24 +23,30 @@ status=0
 
 plugin=plugins/kaizen
 manifest=$plugin/.claude-plugin/plugin.json
-upstream=refs/remotes/origin/main
-if git rev-parse -q --verify "$upstream" >/dev/null; then
-  while read -r local_ref local_sha remote_ref remote_sha; do
-    [ -z "$local_sha" ] || [ "$local_sha" = "$zero" ] && continue
-    git diff --quiet "$upstream" "$local_sha" -- "$plugin" && continue
-    new=$(git show "$local_sha:$manifest" 2>/dev/null | grep '"version"')
-    old=$(git show "$upstream:$manifest" 2>/dev/null | grep '"version"')
-    [ "$new" != "$old" ] && continue
-    if [ "$remote_ref" = refs/heads/main ]; then
-      echo "pre-push: $plugin changed since origin/main but its version did not; bump it in $manifest. Push refused." >&2
-      status=1
-    else
-      echo "pre-push: $local_ref changes $plugin but not its version; bump it in $manifest before this reaches main." >&2
-    fi
-  done <<EOF
+from=$1
+git config remote.upstream.url >/dev/null && from=upstream
+default=$(git symbolic-ref -q refs/remotes/"$from"/HEAD || echo refs/remotes/"$from"/main)
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$local_sha" ] || [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" != "$zero" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    base=$remote_sha since="what $1 has of $remote_ref"
+  else
+    base=$(git merge-base "$default" "$local_sha" 2>/dev/null) || continue
+    since="its merge base with ${default#refs/remotes/}"
+  fi
+  git diff --quiet "$base" "$local_sha" -- "$plugin" && continue
+  new=$(git show "$local_sha:$manifest" 2>/dev/null | grep '"version"')
+  old=$(git show "$base:$manifest" 2>/dev/null | grep '"version"')
+  [ "$new" != "$old" ] && continue
+  if [ "$remote_ref" = refs/heads/main ]; then
+    echo "pre-push: $plugin changed since $since but its version did not; bump it in $manifest. Push refused." >&2
+    status=1
+  else
+    echo "pre-push: $local_ref changes $plugin since $since but not its version; bump it in $manifest before this reaches main." >&2
+  fi
+done <<EOF
 $refs
 EOF
-fi
 
 # $1 is the remote's name: a new branch is checked from where this clone's branches of that remote end.
 # Exit 1 is a finding, 2 a check that could not run; both refuse the push.

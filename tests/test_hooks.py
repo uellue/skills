@@ -171,10 +171,10 @@ class TestPrePushVersion(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-q", "-m", f"change {path}")
 
-    def push(self, remote_ref):
+    def push(self, remote_ref, remote_sha=ZERO):
         head = self.git("rev-parse", "HEAD")
-        return subprocess.run(["sh", str(HOOK)], cwd=self.repo, input=f"refs/heads/x {head} {remote_ref} {ZERO}\n",
-                              capture_output=True, text=True)
+        return subprocess.run(["sh", str(HOOK), "origin"], cwd=self.repo,
+                              input=f"refs/heads/x {head} {remote_ref} {remote_sha}\n", capture_output=True, text=True)
 
     def test_plugin_change_without_bump_refused_on_main_warned_elsewhere(self):
         self.change("plugins/kaizen/skills/s/SKILL.md", "two\n")
@@ -195,6 +195,26 @@ class TestPrePushVersion(unittest.TestCase):
         self.change("design/notes.md", "notes\n")
         r = self.push("refs/heads/main")
         self.assertEqual((r.returncode, r.stderr), (0, ""))
+
+    def test_a_new_branch_from_upstreams_main_is_compared_with_it(self):
+        # Hallway test, uellue-bot/skills#35: the fork's main lags behind upstream's, whose plugin changed without a
+        # bump yet; a branch made from upstream's main that changes only the design was warned about the plugin.
+        self.git("remote", "add", "upstream", "https://example.invalid/upstream.git")
+        self.change("plugins/kaizen/skills/s/SKILL.md", "two\n")
+        self.git("update-ref", "refs/remotes/upstream/main", "HEAD")
+        self.change("design/notes.md", "notes\n")
+        r = self.push("refs/heads/topic")
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+
+    def test_a_branch_pushed_again_is_compared_with_what_the_remote_has(self):
+        # A branch made from another branch that changed the plugin: what the remote already has is not this push's.
+        self.change("plugins/kaizen/skills/s/SKILL.md", "two\n")
+        pushed = self.git("rev-parse", "HEAD")
+        self.change("design/notes.md", "notes\n")
+        r = self.push("refs/heads/topic", pushed)
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+        self.change("plugins/kaizen/skills/s/SKILL.md", "three\n")
+        self.assertIn("bump it", self.push("refs/heads/topic", pushed).stderr)
 
 
 if __name__ == "__main__":
