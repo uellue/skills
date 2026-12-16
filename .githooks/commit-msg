@@ -17,7 +17,7 @@ if git diff --cached --name-only | grep -q -E '^(plugins|design|benchmarks)/'; t
         # a line such as "Refs #13" among the trailers makes git read none of them (2026-11-19, 47c7383)
         echo "commit-msg: the Ledger: line is not read as a trailer: the last paragraph must hold only 'Key: value' lines (a 'Refs #<n>' line belongs in the body). Committed anyway." >&2
     else
-        echo "commit-msg: no 'Ledger: <rows>' trailer; add one if this commit serves ledger rows (CLAUDE.md). Committed anyway." >&2
+        echo "commit-msg: no 'Ledger: <rows>' trailer; add one if this commit serves ledger rows (CLAUDE.md). A commit that serves none, since no row of design/kaizen.md or design/archive/ asks for its change (a typo, a fix tracked only in an issue), may ignore this warning. Committed anyway." >&2
     fi
 fi
 keywords='(refs|close[sd]?|fix(e[sd])?|resolve[sd]?)'
