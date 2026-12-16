@@ -216,6 +216,41 @@ class TestPrePushVersion(unittest.TestCase):
         self.change("plugins/kaizen/skills/s/SKILL.md", "three\n")
         self.assertIn("bump it", self.push("refs/heads/topic", pushed).stderr)
 
+    def test_a_new_version_followed_by_more_plugin_changes_passes(self):
+        # Review of hook-hints, 1: the version counts against main, not against the branch's last push.
+        self.change("plugins/kaizen/skills/s/SKILL.md", "two\n")
+        self.change("plugins/kaizen/.claude-plugin/plugin.json", '{\n  "name": "kaizen",\n  "version": "1.0.1"\n}\n')
+        pushed = self.git("rev-parse", "HEAD")
+        self.change("plugins/kaizen/skills/s/SKILL.md", "three\n")
+        r = self.push("refs/heads/topic", pushed)
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+
+    def test_a_new_branch_from_a_pushed_branch_is_not_warned_about_its_commits(self):
+        # Review of hook-hints, 2: branch A changed the plugin and is on the remote; B, made from A, changes the design.
+        self.change("plugins/kaizen/skills/s/SKILL.md", "two\n")
+        self.git("update-ref", "refs/remotes/origin/a", "HEAD")
+        self.change("design/notes.md", "notes\n")
+        r = self.push("refs/heads/b")
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+
+    def test_an_upstream_never_fetched_falls_back_to_the_remotes_main(self):
+        # Review of hook-hints, 3: the check was skipped silently.
+        self.git("remote", "add", "upstream", "https://example.invalid/upstream.git")
+        self.change("plugins/kaizen/skills/s/SKILL.md", "two\n")
+        self.assertIn("bump it", self.push("refs/heads/topic").stderr)
+
+    def test_a_tag_push_warns_and_a_deletion_passes(self):
+        self.change("plugins/kaizen/skills/s/SKILL.md", "two\n")
+        self.git("tag", "-a", "-m", "tag", "t")
+        tag = self.git("rev-parse", "t")
+        r = subprocess.run(["sh", str(HOOK), "origin"], cwd=self.repo, input=f"refs/tags/t {tag} refs/tags/t {ZERO}\n",
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("bump it", r.stderr)
+        r = subprocess.run(["sh", str(HOOK), "origin"], cwd=self.repo, input=f"(delete) {ZERO} refs/heads/topic {tag}\n",
+                           capture_output=True, text=True)
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+
 
 if __name__ == "__main__":
     unittest.main()

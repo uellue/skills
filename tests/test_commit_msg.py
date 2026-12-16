@@ -37,8 +37,8 @@ class TestCommitMsg(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         self.assertIn("no 'Ledger: <rows>' trailer", r.stderr)
         # Hallway test, uellue-bot/skills#35: a newcomer could not tell from the docs that the warning may be ignored.
-        self.assertIn("A commit that serves none, since no row of design/kaizen.md", r.stderr)
-        self.assertIn("may ignore this warning", r.stderr)
+        self.assertIn("If no row of design/kaizen.md or design/archive/ asks for this change", r.stderr)
+        self.assertIn("ignore this warning", r.stderr)
 
     def test_trailer_silences_the_warning(self):
         r = self.commit("plugins/x/SKILL.md", "Skill changed\n\nLedger: 214, 215")
