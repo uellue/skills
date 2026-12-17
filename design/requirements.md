@@ -223,6 +223,21 @@ Interviewed: the principal in person, from 2026-11-09; drafted first from the re
 
 Moved to Werkstatt's repository (`uellue/werkstatt`), `design/requirements.md`, section 4.
 
+## Topic: benefits argumentation (ledger 335, uellue-bot/skills#47)
+
+Interviewed: the principal in the session of 2026-12-16 and 2026-12-17 that rewrote Werkstatt's README; the worked example and the principal's words are in `design/research/benefits-werkstatt-readme/` (`principal-notes.md`). Vocabulary: *benefits argumentation*, *pressure point* (glossary).
+
+- [answered] The need: "systematically match a product against stakeholder desires and fears, derive arguments from that, and then assemble a text that strikes these 'pressure points' while still reading naturally and factual (and actually remaining factual)"; the method is the principal's, from product management, run once in full on Werkstatt's README.
+- [answered] Where it applies: "whenever human facing text is written, i.e. also PR descriptions. If it is factual and with appropriate language, this helps to highlight why a human or agent should care about this and why it was done in this way." In the playbook and the standing instructions.
+- [answered] Two forms: the full argumentation for a README and public documentation; a single pass for pull request descriptions, issue texts and release notes: "PR descriptions should remain cheap! You wouldn't let a PR agency write them."
+- [answered] Tone, after grading the drafts: "Right now it reads like an obvious marketing text, and also feels pushy. … the language should be more matter-of-fact, and not directed at the reader but more describing Werkstatt … we still strike all the "pressure points", but not "in your face" but in a way that it feels like the reader's own thought". Mostly pull ("I like pull with the light side"); "maybe a bit of fear for big, obvious risk factors, paired with the pull how to avoid it". "Show don't tell" with real examples.
+- [answered] Models: "use Fable for important public human facing text (README, documentation, PR (but not commit message), unless instructed otherwise"; release notes too (2026-12-17: "yes, release notes to Fable too. They must be short and on point"); Opus is enough for the skill text, which is for agents.
+- [answered] Sources: the skill says where the information for each step comes from, with the Werkstatt run's sources as examples, "but not limited to it"; it asks the person which others exist.
+- [answered] Public: the desires list and the briefs as references ("public please! No secrets there"); the worked example in `design/` ("they should go into the design of skills and all this can be public (I give permission, our work here and I can decide)").
+- [record] Prior art (`design/research/benefits-werkstatt-readme/prior-art.md`, sub-agent research of 2026-12-17; two citations confirmed by the main session): no skill does the whole procedure; the Value Proposition Canvas, features–advantages–benefits and message testing are the methods to name; Google's "Avoid excessive claims" for the tone.
+- [deferred] Field tests on devvm's and this repository's READMEs, after the merge; the principal (`design/testing.md`).
+Acceptance examples: E102 to E106 in `examples.md`.
+
 ## Release
 Decides: the principal. Builds: the principal with Claude. Pays: ER-C (tokens). Signs off: the principal, per release.
 

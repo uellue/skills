@@ -1,0 +1,9 @@
+Make an inventory of what Werkstatt offers, as the first step of a benefits argumentation for its README.
+
+Worktree: `/home/dev/werkstatt/.worktrees/readme-benefits` (branch `readme-benefits`, on upstream main). Read its `CLAUDE.md` for where things are, and `GLOSSARY.md` for the words to use (not the ones it lists under _Avoid_).
+
+Sources to go through: `README.md`, everything under `docs/`, every `openspec/specs/*/spec.md`, `design/requirements.md`, `design/design.md` (only lines with a decision mark `[D …]` count as decided; others are proposals), the commands in `bin/` (their `--help`, by reading, not running), and what `enrolment/` places in an agent machine (`docs/machine.md` explains it).
+
+Write `design/research/benefits-inventory.md`: one row per item that a user or the principal would notice (a command, an option, a property, a safeguard, a habit the machine enforces, a document they get), grouped by area. Per row: a short name, what it does for its user in one plain sentence (no internal names), who meets it (the principal at the workstation, a colleague enrolling a machine, an agent in the machine, a maintainer of a repository the agents work on), whether it is built (on main), specified but not built, or only a proposal, and its source (file and section or spec name). Leave out pure implementation details nobody notices. Aim for completeness over polish: 60 to 150 rows is plausible.
+
+Do not change any other file. Run `python3 -I tools/check_text.py` only if it covers this folder; otherwise `./check.sh --fast`. Commit on the branch (`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, a message saying it is the inventory for the README's benefits argumentation, the principal's request of 2026-12-16), do not push. Final message under 10 lines: the number of rows per area and per state, the commit.
