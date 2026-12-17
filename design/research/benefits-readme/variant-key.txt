@@ -1,0 +1,3 @@
+variant-1: Opus (claude-opus-5-5)
+variant-2: Fable
+Assigned at random before the drafts were written; written here after both stand-in grades were in.

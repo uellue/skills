@@ -53,7 +53,7 @@ class TestTrackedProject(unittest.TestCase):
         readme = standing_instructions((REPO / "README.md").read_text())
         copy = (FIXTURE / "CLAUDE.md").read_text()
         missing = [line for line in readme if line[2:40] not in copy]
-        for start in ("A pull request or release description", "When a word in a request is ambiguous",
+        for start in ("Pull request and release descriptions","When a word in a request is ambiguous",
                       "Offer a debrief", "When routing work with"):
             self.assertTrue(any(line.startswith("- " + start) for line in missing), start)
         self.assertIn("A change beyond a few hundred lines gets a review", copy)

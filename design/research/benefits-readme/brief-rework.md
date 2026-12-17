@@ -1,0 +1,18 @@
+Turn variant 2 (`/home/dev/skills/.worktrees/readme-benefits/design/research/benefits-readme/variant-2.md`) into the repository's `README.md`, written to `/home/dev/skills/.worktrees/readme-benefits/README.md` (replace the file). Read only otherwise; check nothing out, change no other file, commit nothing, post nothing.
+
+The person (the principal, away: two stand-ins graded blind in their place) chose variant 2. Their remarks, all `[stand-in]`: `grades-standin-1.md` and `grades-standin-2.md` in the same folder; read both and apply what they agree on; where they differ, take the one closer to the principal's own words below and say which you took. In short: shorter (at most about 20 % above the current README's 4725 words; cut repetitions first: the standing instructions are told three times); the opening in three or four short paragraphs, in the groups behaviour judged not text, the person keeps the decisions, text read in a minute, the debrief that improves the process; the three quoted standing instructions in the opening replaced by one describing sentence each, pointing to the block; the safety limits on a shared machine and the eval figure (1.00 with the plugin, 0.33 without, 2026-11-07) back in the opening, one sentence each; sentences that tell or recommend removed; variant 1's sketch of a question round with leans taken over (marked as a sketch); no hand-counted numbers that can go stale ("nineteen", "nine"); one voice for the author.
+
+The principal's own words on tone: "the language should be more matter-of-fact, and not directed at the reader but more describing [the project] ... strike all the 'pressure points', but not 'in your face' but in a way that it feels like the reader's own thought"; "show don't tell where possible"; nothing lost that is still true; true but irrelevant passages dropped.
+
+Keep variant 2's pressure points and examples; change what the remarks ask. The tone:
+- Describe what the product does and what each mechanism is for, in the third person. Each benefit is the purpose or effect of a mechanism, shown with its example.
+- "You" only in steps the reader follows (installing, first steps).
+- Plain claims, each with its basis; "ensure", "guarantee", "never", "always" and superlatives only where the code makes them true. Rhetorical questions and calls to action are cut.
+- Mostly gains. Fear only for a big, obvious risk, paired with how the product avoids it.
+- Show, don't tell: real commands and examples from the current text, the docs or the code; output only from a source, or as a sketch marked as such.
+- Only what is built reads as available; what is specified is named as coming, and a proposal stays out.
+- A pressure point is struck by what comes first, by the choice of word, by the example, and sometimes plainly; never all of them on one line.
+
+From the other draft, `variant-1.md`, take only a fact or example the chosen one lacks and the current text covers. Check commands, paths and links against the current `README.md` (in git: `git -C /home/dev/skills/.worktrees/readme-benefits show HEAD:README.md`) and the files they point to; nothing only specified reads as available; sketches stay marked. Everything the current text does as a text stays (`frame.md` lists it). The fenced block of standing instructions is copied character for character from `plugins/kaizen/references/standing-instructions.md`, first line included. The repository is public: no details of other projects. Use `GLOSSARY.md`'s terms. Reread it as each stakeholder in `design/stakeholders.md` and `frame.md`.
+
+Final message: word count, headings, what you took and corrected, which stand-in remark you followed where they differed, what you could not check.
